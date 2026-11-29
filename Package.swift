@@ -1,24 +1,30 @@
-// swift-tools-version: 6.2
-// The swift-tools-version declares the minimum version of Swift required to build this package.
+// swift-tools-version:5.9
 
 import PackageDescription
 
+let mainURL = "https://sf3-fe-tos.pglstatp-toutiao.com/obj/csj-sdk-static/Debug"
+
 let package = Package(
     name: "GMBaiduAdapter",
+    platforms: [.iOS("12.0")],
     products: [
-        // Products define the executables and libraries a package produces, making them visible to other packages.
         .library(
             name: "GMBaiduAdapter",
             targets: ["GMBaiduAdapter"]
-        ),
+        )
+    ],
+    dependencies: [
+        .package(url: "git@github.com:HCongByte/Ads-CN.git", from: "7.9.10")
     ],
     targets: [
-        // Targets are the basic building blocks of a package, defining a module or a test suite.
-        // Targets can depend on other targets in this package and products from dependencies.
-        .binaryTarget(name: "GMBaiduAdapter", url: "https://sf3-fe-tos.pglstatp-toutiao.com/obj/csj-sdk-static/Public/CSJMBaiduAdapter/10.060.0/CSJMBaiduAdapter.zip", checksum: "c18422e7379a802c321127c92145a7b2a98769913679264fe650469bfee6cd93"),
+        .binaryTarget(
+            name: "GMBaiduAdapter",
+            url: "\(mainURL)/CSJMBaiduAdapter/10.060.0/CSJMBaiduAdapter.zip",
+            checksum: "2128af2bae5b0eae861b793a26b5873cd2a05afdfe95948b3eb84cda7ad5c273"
+        ),
         .testTarget(
             name: "GMBaiduAdapterTests",
             dependencies: ["GMBaiduAdapter"]
-        ),
+        )
     ]
 )
